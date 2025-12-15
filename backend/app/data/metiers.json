@@ -1,0 +1,130 @@
+[
+  {
+    "id": "data_engineer",
+    "nom": "Data Engineer",
+    "domaine": "Data",
+    "description": "Conçoit et maintient les pipelines de données pour mettre à disposition des données fiables.",
+    "missions": [
+      "Construire et maintenir des pipelines ETL/ELT",
+      "Industrialiser les modèles et dashboards",
+      "Assurer qualité, disponibilité et sécurité des données"
+    ],
+    "competences": ["Python", "SQL", "Spark", "Airflow", "DBT"],
+    "salaire_min": 40000,
+    "salaire_max": 65000,
+    "entreprises": ["Capgemini", "Doctolib", "BlaBlaCar"],
+    "evolutions": ["Senior Data Engineer", "Architecte Data", "Head of Data"]
+  },
+  {
+    "id": "data_scientist",
+    "nom": "Data Scientist",
+    "domaine": "Data",
+    "description": "Exploit les données pour créer des modèles prédictifs et des insights business.",
+    "missions": [
+      "Analyser et nettoyer les données",
+      "Concevoir des modèles de machine learning",
+      "Présenter les résultats aux équipes métiers"
+    ],
+    "competences": ["Python", "Pandas", "Scikit-learn", "ML Ops", "SQL"],
+    "salaire_min": 42000,
+    "salaire_max": 70000,
+    "entreprises": ["BNP Paribas", "Back Market", "Alan"],
+    "evolutions": ["Senior Data Scientist", "Lead Data Scientist", "Head of Data Science"]
+  },
+  {
+    "id": "backend_dev",
+    "nom": "Développeur Backend",
+    "domaine": "Engineering",
+    "description": "Développe des API robustes et performantes pour servir le frontend et les partenaires.",
+    "missions": [
+      "Concevoir des API REST/GraphQL",
+      "Gérer les bases de données et la sécurité",
+      "Optimiser la performance et la scalabilité"
+    ],
+    "competences": ["Python", "FastAPI", "Django", "PostgreSQL", "Docker"],
+    "salaire_min": 38000,
+    "salaire_max": 65000,
+    "entreprises": ["OVHcloud", "Scaleway", "Criteo"],
+    "evolutions": ["Lead Backend", "Architecte Logiciel", "CTO"]
+  },
+  {
+    "id": "frontend_dev",
+    "nom": "Développeur Frontend",
+    "domaine": "Engineering",
+    "description": "Crée des interfaces web ergonomiques et accessibles.",
+    "missions": [
+      "Développer des interfaces réactives",
+      "Implémenter le design system",
+      "Optimiser l'accessibilité et la performance"
+    ],
+    "competences": ["JavaScript", "TypeScript", "React", "CSS", "UI/UX"],
+    "salaire_min": 36000,
+    "salaire_max": 62000,
+    "entreprises": ["ManoMano", "Deezer", "Vestiaire Collective"],
+    "evolutions": ["Lead Frontend", "Staff Engineer", "Engineering Manager"]
+  },
+  {
+    "id": "cloud_engineer",
+    "nom": "Cloud Engineer",
+    "domaine": "Infrastructure",
+    "description": "Automatise et sécurise les plateformes cloud pour supporter les produits.",
+    "missions": [
+      "Déployer des infrastructures as-code",
+      "Superviser la sécurité et la résilience",
+      "Optimiser les coûts cloud"
+    ],
+    "competences": ["AWS", "Terraform", "Kubernetes", "CI/CD", "Linux"],
+    "salaire_min": 45000,
+    "salaire_max": 75000,
+    "entreprises": ["OVHcloud", "Scaleway", "Orange Business"],
+    "evolutions": ["Senior Cloud Engineer", "Architecte Cloud", "SRE Lead"]
+  },
+  {
+    "id": "cyber_analyst",
+    "nom": "Analyste Cybersécurité",
+    "domaine": "Sécurité",
+    "description": "Surveille, détecte et répond aux incidents de sécurité.",
+    "missions": [
+      "Surveiller les alertes de sécurité",
+      "Investigation et réponse aux incidents",
+      "Mettre en place des mesures préventives"
+    ],
+    "competences": ["SIEM", "Réseaux", "Linux", "Forensique", "Python"],
+    "salaire_min": 42000,
+    "salaire_max": 70000,
+    "entreprises": ["Thales", "Airbus", "Exer"],
+    "evolutions": ["Senior Analyste SOC", "Incident Responder", "RSSI"]
+  },
+  {
+    "id": "product_manager",
+    "nom": "Product Manager",
+    "domaine": "Produit",
+    "description": "Pilote la vision produit et priorise les fonctionnalités avec les équipes.",
+    "missions": [
+      "Recueillir les besoins utilisateurs",
+      "Prioriser la roadmap",
+      "Travailler avec design et engineering"
+    ],
+    "competences": ["Discovery", "Priorisation", "Analytics", "UX", "Communication"],
+    "salaire_min": 45000,
+    "salaire_max": 75000,
+    "entreprises": ["Qonto", "PayFit", "Doctolib"],
+    "evolutions": ["Senior PM", "Lead PM", "Head of Product"]
+  },
+  {
+    "id": "ux_designer",
+    "nom": "UX Designer",
+    "domaine": "Design",
+    "description": "Conçoit des expériences utilisateurs intuitives et inclusives.",
+    "missions": [
+      "Mener des interviews utilisateurs",
+      "Prototyper et tester les parcours",
+      "Collaborer avec les équipes produit et dev"
+    ],
+    "competences": ["Figma", "User Research", "Accessibilité", "Prototypage"],
+    "salaire_min": 35000,
+    "salaire_max": 60000,
+    "entreprises": ["BlaBlaCar", "LeBonCoin", "Doctolib"],
+    "evolutions": ["Lead UX", "Design Manager", "Head of Design"]
+  }
+]

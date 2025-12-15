@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Assistant d’Orientation IA</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to bottom, #0f172a, #1e293b);
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1 {
+      text-align: center;
+      color: #38bdf8;
+      margin-bottom: 20px;
+    }
+
+    .layout {
+      display: flex;
+      gap: 16px;
+      padding: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .column {
+      background: #0f172a;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+      padding: 16px;
+    }
+
+    .chat-column {
+      flex: 2;
+      min-width: 0;
+    }
+
+    .side-column {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .chat {
+      height: 470px;
+      overflow-y: auto;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      background: #020617;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .msg {
+      padding: 10px 15px;
+      border-radius: 20px;
+      margin: 8px 0;
+      max-width: 80%;
+      line-height: 1.5;
+      word-wrap: break-word;
+      white-space: pre-line;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.3s ease;
+    }
+
+    .msg.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .msg-user {
+      background: #38bdf8;
+      color: #000;
+      align-self: flex-end;
+      text-align: right;
+      border-bottom-right-radius: 2px;
+    }
+
+    .msg-ia {
+      background: #1e293b;
+      color: #a7f3d0;
+      align-self: flex-start;
+      text-align: left;
+      border-bottom-left-radius: 2px;
+    }
+
+    .input-zone {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    input, select {
+      flex: 1;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      outline: none;
+      font-size: 14px;
+    }
+
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 12px;
+      background: #38bdf8;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #0ea5e9;
+    }
+
+    .reset {
+      margin-top: 12px;
+      width: 100%;
+      background: #f87171;
+    }
+
+    .panel {
+      background: #020617;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.35);
+    }
+
+    .panel h3 {
+      margin-top: 0;
+      color: #38bdf8;
+    }
+
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      margin: 2px;
+      background: #1e293b;
+      color: #a7f3d0;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    .favorite-btn {
+      background: transparent;
+      border: 1px solid #38bdf8;
+      color: #38bdf8;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .timeline {
+      list-style: none;
+      padding-left: 10px;
+    }
+
+    .timeline li {
+      margin-bottom: 6px;
+      padding-left: 8px;
+      border-left: 2px solid #38bdf8;
+    }
+
+    /* Markdown simple */
+    .chat b { font-weight: bold; }
+    .chat i { font-style: italic; }
+    .chat ul { padding-left: 20px; margin: 5px 0; }
+    .chat li { margin-bottom: 5px; }
+
+    @media (max-width: 960px) {
+      .layout { flex-direction: column; }
+      .chat { height: 420px; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Assistant d’Orientation IA</h1>
+  <div class="layout">
+    <div class="column chat-column">
+      <div class="chat" id="chat"></div>
+
+      <div class="input-zone">
+        <input type="text" id="message" placeholder="Écris ton message ici...">
+        <select id="domaine">
+          <option value="">Domaine (optionnel)</option>
+          <option>Data</option>
+          <option>Engineering</option>
+          <option>Infrastructure</option>
+          <option>Sécurité</option>
+          <option>Produit</option>
+          <option>Design</option>
+        </select>
+        <input type="number" id="salaire" placeholder="Salaire min (€)">
+        <input type="text" id="competences" placeholder="Compétences (python, cloud)">
+        <button onclick="sendMessage()">Envoyer</button>
+      </div>
+
+      <button class="reset" onclick="resetChat()">Réinitialiser la discussion</button>
+    </div>
+
+    <div class="column side-column">
+      <div class="panel">
+        <h3>Suggestions métiers</h3>
+        <div class="cards" id="metiers-list"></div>
+      </div>
+      <div class="panel">
+        <h3>⭐ Favoris</h3>
+        <div class="cards" id="favoris-list"></div>
+      </div>
+      <div class="panel">
+        <h3>Parcours professionnel</h3>
+        <ul class="timeline" id="parcours"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const chatBox = document.getElementById("chat");
+    const input = document.getElementById("message");
+    const domaineSelect = document.getElementById("domaine");
+    const salaireInput = document.getElementById("salaire");
+    const competencesInput = document.getElementById("competences");
+    const metiersList = document.getElementById("metiers-list");
+    const favorisList = document.getElementById("favoris-list");
+    const parcoursEl = document.getElementById("parcours");
+    let favoris = [];
+
+    function parseMarkdown(text) {
+      text = text.replace(/^\s*\*\s+(.*)$/gm, '<li>$1</li>');
+      text = text.replace(/(<li>.*<\/li>)/g, '<ul>$1</ul>');
+      text = text.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>');
+      text = text.replace(/\*(.*?)\*/g, '<i>$1</i>');
+      text = text.replace(/\n/g, '<br>');
+      return text;
+    }
+
+    function addMessage(text, className) {
+      const div = document.createElement("div");
+      div.className = "msg " + className;
+      div.innerHTML = parseMarkdown(text);
+      chatBox.appendChild(div);
+      chatBox.scrollTop = chatBox.scrollHeight;
+      setTimeout(() => div.classList.add("show"), 50);
+    }
+
+    function normalizeMetier(m) {
+      // Convertit les champs string avec virgules en listes pour affichage
+      const toList = (v) =>
+        Array.isArray(v)
+          ? v
+          : (typeof v === "string" ? v.split(",") : []).map(x => x.trim()).filter(Boolean);
+      return {
+        ...m,
+        competences: toList(m?.competences),
+        missions: toList(m?.missions),
+        entreprises: toList(m?.entreprises),
+        evolutions: toList(m?.evolutions),
+      };
+    }
+
+    function renderMetiers(metiers) {
+      metiersList.innerHTML = "";
+      if (!Array.isArray(metiers) || metiers.length === 0) {
+        metiersList.innerHTML = "<p style='color:#94a3b8'>Pas de résultat pour le moment.</p>";
+        return;
+      }
+      metiers.forEach(raw => {
+        const m = normalizeMetier(raw);
+        const div = document.createElement("div");
+        div.className = "card";
+        div.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>${m.nom}</strong>
+            <span class="badge">${m.domaine}</span>
+          </div>
+          <p style="color:#cbd5e1">${m.description || ""}</p>
+          <div>
+            <small>Salaire: ${m.salaire_min || "?"} - ${m.salaire_max || "?"} €</small>
+          </div>
+          <div>${(m.competences || []).slice(0,5).map(c => `<span class="badge">${c}</span>`).join(" ")}</div>
+          <button class="favorite-btn" onclick='toggleFavori(${JSON.stringify(m.id)})'>⭐ Favori</button>
+        `;
+        metiersList.appendChild(div);
+      });
+    }
+
+    function toggleFavori(id) {
+      if (favoris.includes(id)) {
+        favoris = favoris.filter(f => f !== id);
+      } else {
+        favoris.push(id);
+      }
+      renderFavoris();
+    }
+
+    function renderFavoris() {
+      favorisList.innerHTML = favoris.length
+        ? favoris.map(f => `<div class="card">⭐ ${f}</div>`).join("")
+        : "<p style='color:#94a3b8'>Ajoute un favori avec ⭐</p>";
+    }
+
+    function renderParcours(metiers) {
+      parcoursEl.innerHTML = "";
+      const target = (Array.isArray(metiers) && metiers[0]) ? normalizeMetier(metiers[0]) : null;
+      if (!target) {
+        parcoursEl.innerHTML = "<li>Décris ton profil pour générer un parcours personnalisé.</li>";
+        return;
+      }
+      const steps = [
+        `Découvrir le métier de ${target.nom} et valider ton intérêt`,
+        `Renforcer 2 compétences clés : ${(target.competences || []).slice(0,2).join(", ")}`,
+        `Réaliser un mini-projet ou certification dans le domaine ${target.domaine}`,
+        `Cibler 3 entreprises comme ${(target.entreprises || []).slice(0,3).join(", ")}`,
+        `Préparer un portfolio/CV orienté ${target.nom}`
+      ];
+      steps.forEach(s => {
+        const li = document.createElement("li");
+        li.textContent = s;
+        parcoursEl.appendChild(li);
+      });
+    }
+
+    async function sendMessage() {
+      const message = input.value.trim();
+      if (!message) return;
+
+      addMessage("🧑 " + message, "msg-user");
+      const selectedCompetences = competencesInput.value
+        .split(",")
+        .map(c => c.trim())
+        .filter(Boolean);
+
+      const payload = {
+        message,
+        domaine: domaineSelect.value || null,
+        salaire_min: salaireInput.value ? Number(salaireInput.value) : null,
+        competences: selectedCompetences.length ? selectedCompetences : null
+      };
+
+      input.value = "";
+
+      try {
+        const iaMsgDiv = document.createElement("div");
+        iaMsgDiv.className = "msg msg-ia show";
+        iaMsgDiv.innerHTML = "🤖 ...";
+        chatBox.appendChild(iaMsgDiv);
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+        const response = await fetch("http://127.0.0.1:8000/chat/", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+          iaMsgDiv.remove();
+          addMessage("❌ Erreur serveur (" + response.status + ")", "msg-ia");
+          return;
+        }
+
+        const data = await response.json();
+
+        let fullText = "🤖 " + data.response;
+        let i = 0;
+        iaMsgDiv.innerHTML = "";
+        function typeChar() {
+          if (i < fullText.length) {
+            iaMsgDiv.innerHTML += fullText[i];
+            i++;
+            chatBox.scrollTop = chatBox.scrollHeight;
+            setTimeout(typeChar, 15);
+          }
+        }
+        typeChar();
+
+        renderMetiers(data.metiers);
+        renderParcours(data.metiers);
+      } catch (err) {
+        addMessage("❌ Erreur de connexion au serveur.", "msg-ia");
+      }
+    }
+
+    async function resetChat() {
+      await fetch("http://127.0.0.1:8000/chat/reset", { method: "POST" });
+      chatBox.innerHTML = "";
+      renderMetiers([]);
+      renderParcours([]);
+      favoris = [];
+      renderFavoris();
+      addMessage("✅ Discussion réinitialisée.", "msg-ia");
+    }
+
+    input.addEventListener("keydown", function(e) {
+      if (e.key === "Enter") sendMessage();
+    });
+  </script>
+
+</body>
+</html>
